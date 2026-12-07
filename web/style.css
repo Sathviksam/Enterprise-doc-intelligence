@@ -1,0 +1,165 @@
+:root {
+  --bg: #f6f7f9;
+  --panel: #ffffff;
+  --text: #1c2330;
+  --muted: #5d6778;
+  --line: #dfe3ea;
+  --accent: #2b59c3;
+  --accent-text: #ffffff;
+  --user-bg: #e8effd;
+  --warn-bg: #fff4d6;
+  --warn-text: #6b4e00;
+  --error-bg: #fde8e8;
+  --error-text: #8a1c1c;
+  --ok: #1d7a46;
+  --focus: #2b59c3;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #12151b;
+    --panel: #1a1f28;
+    --text: #e6e9ef;
+    --muted: #9aa4b5;
+    --line: #2b3240;
+    --accent: #7aa2f7;
+    --accent-text: #0e1320;
+    --user-bg: #232c40;
+    --warn-bg: #3a3014;
+    --warn-text: #f1d58a;
+    --error-bg: #3b1d1f;
+    --error-text: #f4a9a9;
+    --ok: #62c48b;
+    --focus: #7aa2f7;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 0 16px 32px;
+  background: var(--bg);
+  color: var(--text);
+  font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+.page-header, .notice, main { max-width: 1100px; margin-left: auto; margin-right: auto; }
+.page-header { padding-top: 24px; }
+h1 { margin: 0; font-size: 1.6rem; }
+h2 { margin: 0 0 12px; font-size: 1.05rem; }
+.muted { color: var(--muted); font-size: 0.92rem; }
+.page-header .muted { margin: 4px 0 0; }
+
+.notice {
+  margin-top: 16px; margin-bottom: 16px; padding: 10px 14px;
+  background: var(--warn-bg); color: var(--warn-text);
+  border-radius: 8px; font-size: 0.9rem;
+}
+
+main { display: grid; gap: 16px; grid-template-columns: 1fr; }
+@media (min-width: 860px) { main { grid-template-columns: 330px 1fr; align-items: start; } }
+
+.panel {
+  background: var(--panel); border: 1px solid var(--line);
+  border-radius: 12px; padding: 16px;
+}
+
+/* ---- upload ---- */
+.drop {
+  display: flex; flex-direction: column; gap: 4px; align-items: center; text-align: center;
+  padding: 22px 12px; border: 2px dashed var(--line); border-radius: 10px; cursor: pointer;
+}
+.drop:hover, .drop.over { border-color: var(--accent); background: var(--user-bg); }
+.drop:focus-within { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+.status { min-height: 1.4em; margin: 10px 0 0; font-size: 0.9rem; }
+.status.ok { color: var(--ok); }
+.status.err { color: var(--error-text); }
+
+.file-list { list-style: none; margin: 8px 0 0; padding: 0; }
+.file-list li {
+  display: flex; align-items: center; gap: 8px; justify-content: space-between;
+  padding: 8px 0; border-top: 1px solid var(--line);
+}
+.file-name { overflow-wrap: anywhere; font-size: 0.93rem; }
+.file-meta { display: block; color: var(--muted); font-size: 0.8rem; }
+
+button {
+  font: inherit; cursor: pointer; border-radius: 8px; border: 1px solid var(--line);
+  background: transparent; color: var(--text); padding: 6px 10px;
+}
+button:focus-visible, textarea:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+button:disabled { opacity: 0.5; cursor: not-allowed; }
+.remove { flex: none; color: var(--error-text); }
+
+/* ---- chat ---- */
+.chat { display: flex; flex-direction: column; min-height: 420px; }
+.messages { flex: 1; display: flex; flex-direction: column; gap: 14px; margin-bottom: 14px; }
+
+.msg { max-width: 100%; }
+.msg.user {
+  align-self: flex-end; background: var(--user-bg); padding: 8px 12px;
+  border-radius: 12px; max-width: 85%; overflow-wrap: anywhere;
+}
+.msg.bot { border-left: 3px solid var(--accent); padding-left: 12px; }
+.msg.bot.not-found { border-left-color: var(--muted); }
+.answer { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.answer.rich { white-space: normal; }
+.answer.rich p { margin: 0 0 8px; }
+.answer.rich ul, .answer.rich ol { margin: 0 0 8px; padding-left: 22px; }
+.answer.rich li { margin-bottom: 4px; }
+.answer.rich code { font-family: ui-monospace, Consolas, monospace; font-size: 0.9em; padding: 1px 5px; border-radius: 4px; background: var(--user-bg); }
+
+.chip {
+  display: inline-block; min-width: 1.6em; margin: 0 1px; padding: 0 6px;
+  font-size: 0.8rem; line-height: 1.5; border-radius: 999px;
+  border: 1px solid var(--accent); color: var(--accent); background: transparent;
+}
+.chip:hover { background: var(--accent); color: var(--accent-text); }
+
+.banner { margin: 8px 0 0; padding: 8px 12px; border-radius: 8px; font-size: 0.9rem; }
+.banner.warn { background: var(--warn-bg); color: var(--warn-text); }
+.banner.error { background: var(--error-bg); color: var(--error-text); }
+
+.sources { margin-top: 10px; }
+.sources h3 { margin: 0 0 6px; font-size: 0.85rem; color: var(--muted); font-weight: 600; }
+details.source { border: 1px solid var(--line); border-radius: 8px; margin-bottom: 6px; }
+details.source summary { cursor: pointer; padding: 6px 10px; font-size: 0.88rem; overflow-wrap: anywhere; }
+details.source.flash { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent); }
+details.source p { margin: 0; padding: 4px 10px 10px; font-size: 0.86rem; color: var(--muted); white-space: pre-wrap; overflow-wrap: anywhere; }
+.score { color: var(--muted); font-size: 0.78rem; }
+
+.ask-form { display: flex; gap: 8px; align-items: flex-end; }
+.ask-form textarea {
+  flex: 1; resize: vertical; min-height: 44px; max-height: 160px; font: inherit; padding: 8px 10px;
+  border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--text);
+}
+.ask-form button { background: var(--accent); color: var(--accent-text); border-color: var(--accent); padding: 10px 18px; }
+
+/* ---- new in the second version ---- */
+[hidden] { display: none !important; }
+
+.chat-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.chat-head h2 { margin-bottom: 12px; }
+button.ghost { padding: 4px 10px; font-size: 0.85rem; color: var(--muted); }
+
+.note { margin: 0 0 6px; font-size: 0.82rem; color: var(--muted); font-style: italic; }
+.answer.waiting { color: var(--muted); }
+
+.feedback { display: flex; align-items: center; gap: 8px; margin-top: 10px; font-size: 0.85rem; color: var(--muted); }
+.feedback button { padding: 2px 10px; font-size: 0.85rem; }
+.feedback .thanks { color: var(--ok); }
+
+.login { max-width: 420px; margin: 0 auto; }
+.login-form { display: flex; gap: 8px; }
+.login-form input {
+  flex: 1; font: inherit; padding: 8px 10px; border-radius: 8px;
+  border: 1px solid var(--line); background: var(--bg); color: var(--text);
+}
+.login-form input:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.login-form button { background: var(--accent); color: var(--accent-text); border-color: var(--accent); }
+
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+}

@@ -1,0 +1,17 @@
+Nimbus Insight: Frequently Asked Questions
+
+PLANS AND LIMITS
+The Starter plan includes up to 5 dashboards and 3 users. The Pro plan includes up to 50 dashboards and 25 users. The Enterprise plan has no dashboard limit and adds single sign-on and audit logs.
+
+ERROR CODES
+ERR-4021 means the access token has expired. Sign out and sign in again, or refresh the token in Settings > API.
+
+ERR-5107 means a data export timed out because the result set was larger than 2 million rows. Apply a date filter or schedule the export to run overnight.
+
+ERR-6002 means the connected data source rejected the saved credentials. Open the data source, re-enter the password and press Test connection.
+
+DATA REFRESH
+Dashboards refresh every 60 minutes on the Starter plan and every 15 minutes on the Pro plan. Enterprise customers can refresh as often as every 5 minutes. A manual refresh is always available from the dashboard menu.
+
+SUPPORT
+Support is available from 9am to 6pm IST on weekdays. Enterprise customers have a 24-hour support line. Tickets raised outside support hours are answered on the next working day.

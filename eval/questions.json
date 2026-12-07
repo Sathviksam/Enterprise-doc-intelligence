@@ -1,0 +1,14 @@
+[
+  {"question": "How many days of annual leave do employees get?", "expected_phrase": "24 days of paid annual leave"},
+  {"question": "Can I carry unused leave into next year?", "expected_phrase": "carry over up to 5 days"},
+  {"question": "When do I need a doctor's certificate for sick leave?", "expected_phrase": "more than 3 consecutive days"},
+  {"question": "How long is parental leave for a primary caregiver?", "expected_phrase": "16 weeks of paid parental leave"},
+  {"question": "How long must a password be?", "expected_phrase": "at least 14 characters"},
+  {"question": "How quickly must I report a lost laptop?", "expected_phrase": "within 1 hour"},
+  {"question": "Can I plug a pen drive into my work laptop?", "expected_phrase": "usb storage devices are prohibited"},
+  {"question": "What does ERR-4021 mean?", "expected_phrase": "err-4021 means the access token has expired"},
+  {"question": "Why did my export fail with ERR-5107?", "expected_phrase": "err-5107 means a data export timed out"},
+  {"question": "What is the daily food allowance when I travel?", "expected_phrase": "₹1,500 per day"},
+  {"question": "Who approves an expense of 40,000 rupees?", "expected_phrase": "requires director approval"},
+  {"question": "How many dashboards can I create on the Pro plan?", "expected_phrase": "up to 50 dashboards"}
+]

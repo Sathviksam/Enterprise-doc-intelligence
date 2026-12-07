@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Document Intelligence</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="page-header">
+    <h1>Document Intelligence</h1>
+    <p class="muted">Upload your files, then ask questions. Every answer cites its sources.</p>
+  </header>
+
+  <p class="notice" id="notice">
+    Free Gemini tier: your questions and the matching passages may be used by Google to improve its products.
+    Do not upload confidential files.
+  </p>
+
+  <section class="panel login" id="login" hidden aria-labelledby="login-title">
+    <h2 id="login-title">Access code</h2>
+    <form id="login-form" class="login-form">
+      <label for="code" class="visually-hidden">Access code</label>
+      <input type="password" id="code" autocomplete="current-password" placeholder="Enter the access code" required>
+      <button type="submit">Enter</button>
+    </form>
+    <p id="login-status" class="status err" role="status" aria-live="polite"></p>
+  </section>
+
+  <main id="app" hidden>
+    <aside class="panel" aria-labelledby="docs-title">
+      <h2 id="docs-title">Your documents</h2>
+      <label class="drop" id="drop" for="file-input">
+        <strong>Drop files here</strong> or click to choose
+        <span class="muted">PDF, Word, PowerPoint, Excel, TXT or MD, up to <span id="max-mb">15</span> MB each</span>
+      </label>
+      <input type="file" id="file-input" accept=".pdf,.docx,.pptx,.xlsx,.txt,.md" multiple hidden>
+      <p id="upload-status" class="status" role="status" aria-live="polite"></p>
+      <ul id="file-list" class="file-list"></ul>
+      <p id="empty-files" class="muted">No documents yet.</p>
+    </aside>
+
+    <section class="panel chat" aria-labelledby="chat-title">
+      <div class="chat-head">
+        <h2 id="chat-title">Ask</h2>
+        <button type="button" id="new-chat" class="ghost">New chat</button>
+      </div>
+      <div id="messages" class="messages" aria-live="polite">
+        <p id="empty-chat" class="muted">Upload a document, then ask a question. Follow-up questions such as "and what about sick leave?" work too.</p>
+      </div>
+      <form id="ask-form" class="ask-form">
+        <label for="question" class="visually-hidden">Your question</label>
+        <textarea id="question" rows="2" maxlength="1000" placeholder="Upload a document to start" required disabled></textarea>
+        <button type="submit" id="ask-btn" disabled>Ask</button>
+      </form>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

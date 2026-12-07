@@ -1,0 +1,5 @@
+# Optional: read scanned PDFs (images of text). Install with:  pip install -r requirements-ocr.txt
+# Works without any extra program. If it fails to install on your Python version, skip it:
+# the app still runs and simply skips pages that have no text.
+rapidocr-onnxruntime>=1.2
+pypdfium2>=4.0
